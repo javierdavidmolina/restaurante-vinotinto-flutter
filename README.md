@@ -47,3 +47,7 @@ Las migraciones y `DatabaseSeeder` son la ruta recomendada para crear las tablas
 php artisan route:list
 php artisan test
 ```
+
+## Cliente Flutter
+
+El cliente Flutter Android/Web y el flujo local para Windows están en [flutter_app/README.md](flutter_app/README.md). Usa Flutter con VS Code, herramientas Android por línea de comandos y un teléfono físico conectado por USB; no requiere Android Studio completo ni emulador. El modo web también permite abrir la app en el navegador del teléfono con un QR en la red local.

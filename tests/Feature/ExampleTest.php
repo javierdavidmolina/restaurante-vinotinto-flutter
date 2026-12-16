@@ -81,4 +81,29 @@ class ExampleTest extends TestCase
     {
         $this->getJson('/api/data/pedidos')->assertUnauthorized();
     }
+
+    public function test_local_web_client_can_make_credentialed_api_requests(): void
+    {
+        $response = $this->call('OPTIONS', '/api/login', [], [], [], [
+            'HTTP_ORIGIN' => 'http://192.168.1.25:5000',
+            'HTTP_ACCESS_CONTROL_REQUEST_METHOD' => 'POST',
+            'HTTP_ACCESS_CONTROL_REQUEST_HEADERS' => 'content-type,x-csrf-token',
+        ]);
+
+        $response->assertNoContent()
+            ->assertHeader('Access-Control-Allow-Origin', 'http://192.168.1.25:5000')
+            ->assertHeader('Access-Control-Allow-Credentials', 'true');
+    }
+
+    public function test_public_web_origins_are_not_granted_credentialed_api_access(): void
+    {
+        $response = $this->call('OPTIONS', '/api/login', [], [], [], [
+            'HTTP_ORIGIN' => 'https://example.com',
+            'HTTP_ACCESS_CONTROL_REQUEST_METHOD' => 'POST',
+            'HTTP_ACCESS_CONTROL_REQUEST_HEADERS' => 'content-type,x-csrf-token',
+        ]);
+
+        $this->assertFalse($response->headers->has('Access-Control-Allow-Origin'));
+        $this->assertFalse($response->headers->has('Access-Control-Allow-Credentials'));
+    }
 }
